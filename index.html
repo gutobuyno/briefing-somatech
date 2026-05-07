@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Briefing de projeto: Landing Page Institucional Somatech | Selectus">
+<title>Briefing de Projeto · Landing Page Somatech · Selectus</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    /* Paleta Somatech refinada */
+    --verde-profundo: #2F3E25;
+    --verde-marca: #4A5D3A;
+    --laranja: #E87B2B;
+    --laranja-claro: #F4A363;
+    --creme: #F6F2E8;
+    --creme-papel: #EDE7D6;
+    --preto-suave: #1A1A1A;
+    --cinza-medio: #6B6B6B;
+    --cinza-linha: #D9D2C0;
+    --branco-quente: #FBFAF5;
+    --vermelho-discreto: #B85450;
+
+    /* Tipografia */
+    --display: 'Fraunces', Georgia, serif;
+    --body: 'Manrope', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    /* Espaçamentos */
+    --max-w: 1280px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--body);
+    background: var(--creme);
+    color: var(--preto-suave);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Textura sutil de papel */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(74, 93, 58, 0.025) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(232, 123, 43, 0.02) 0%, transparent 50%);
+    z-index: 0;
+  }
+
+  /* ============ TOP BAR FIXA ============ */
+  .topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(246, 242, 232, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--cinza-linha);
+  }
+
+  .topbar-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 14px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--preto-suave);
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    background: var(--verde-marca);
+    border-radius: 4px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .brand-mark::after {
+    content: '';
+    width: 14px;
+    height: 14px;
+    background: var(--laranja);
+    border-radius: 2px;
+    transform: rotate(45deg);
+  }
+
+  .brand-name {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+  }
+
+  .brand-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--cinza-medio);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 1px;
+  }
+
+  .progress-wrap {
+    flex: 1;
+    max-width: 400px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 4px;
+    background: var(--cinza-linha);
+    border-radius: 999px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--verde-marca), var(--laranja));
+    width: 0%;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 999px;
+  }
+
+  .progress-label {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--cinza-medio);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    min-width: 60px;
+    text-align: right;
+  }
+
+  .progress-label strong {
+    color: var(--verde-profundo);
+    font-weight: 500;
+  }
+
+  .topbar-actions {
+    display: flex;
+    gap: 10px;
+  }
+
+  .btn {
+    font-family: var(--body);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    letter-spacing: 0.01em;
+    background: transparent;
+  }
+
+  .btn-ghost {
+    color: var(--preto-suave);
+    border-color: var(--cinza-linha);
+  }
+
+  .btn-ghost:hover {
+    background: var(--branco-quente);
+    border-color: var(--verde-marca);
+  }
+
+  .btn-primary {
+    color: var(--branco-quente);
+    background: var(--verde-profundo);
+  }
+
+  .btn-primary:hover {
+    background: var(--preto-suave);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(47, 62, 37, 0.25);
+  }
+
+  .btn-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    padding: 140px 32px 80px;
+    max-width: var(--max-w);
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--laranja);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .eyebrow::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--laranja);
+  }
+
+  .hero h1 {
+    font-family: var(--display);
+    font-size: clamp(48px, 8vw, 96px);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    font-weight: 400;
+    color: var(--verde-profundo);
+    margin-bottom: 20px;
+    font-variation-settings: "opsz" 144, "SOFT" 50;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--laranja);
+    font-weight: 300;
+  }
+
+  .hero-sub {
+    font-family: var(--body);
+    font-size: clamp(18px, 1.6vw, 22px);
+    color: var(--cinza-medio);
+    font-weight: 400;
+    margin-bottom: 56px;
+    max-width: 580px;
+    line-height: 1.5;
+  }
+
+  .hero-sub strong {
+    color: var(--preto-suave);
+    font-weight: 600;
+  }
+
+  .hero-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1px;
+    background: var(--cinza-linha);
+    border: 1px solid var(--cinza-linha);
+    border-radius: 4px;
+    overflow: hidden;
+    max-width: 800px;
+  }
+
+  .meta-cell {
+    background: var(--creme);
+    padding: 24px 28px;
+  }
+
+  .meta-cell-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cinza-medio);
+    margin-bottom: 8px;
+  }
+
+  .meta-cell-value {
+    font-family: var(--display);
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--verde-profundo);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .meta-cell-value small {
+    font-size: 13px;
+    color: var(--cinza-medio);
+    font-weight: 400;
+    margin-left: 4px;
+  }
+
+  /* ============ INTRO BLOCK ============ */
+  .intro-block {
+    max-width: var(--max-w);
+    margin: 0 auto 80px;
+    padding: 0 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .intro-card {
+    background: var(--branco-quente);
+    border: 1px solid var(--cinza-linha);
+    border-radius: 8px;
+    padding: 48px 56px;
+    position: relative;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  }
+
+  .intro-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 32px;
+    width: 4px;
+    height: 56px;
+    background: var(--laranja);
+    border-radius: 0 0 4px 4px;
+  }
+
+  .intro-title {
+    font-family: var(--display);
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--verde-profundo);
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+  }
+
+  .intro-card p {
+    font-size: 16px;
+    color: var(--preto-suave);
+    margin-bottom: 16px;
+    max-width: 720px;
+  }
+
+  .intro-card p:last-child { margin-bottom: 0; }
+
+  .intro-rules {
+    margin-top: 32px;
+    padding-top: 32px;
+    border-top: 1px solid var(--cinza-linha);
+  }
+
+  .intro-rules-title {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cinza-medio);
+    margin-bottom: 18px;
+  }
+
+  .rule-item {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 14px;
+    font-size: 15px;
+  }
+
+  .rule-bullet {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    background: var(--creme-papel);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--verde-profundo);
+    margin-top: 1px;
+  }
+
+  /* ============ MAIN LAYOUT ============ */
+  .layout {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 32px 120px;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 64px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ============ NAV LATERAL ============ */
+  .sidenav {
+    position: sticky;
+    top: 90px;
+    height: fit-content;
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
+    padding-bottom: 20px;
+  }
+
+  .sidenav-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cinza-medio);
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--cinza-linha);
+  }
+
+  .sidenav ul { list-style: none; }
+
+  .sidenav li {
+    margin-bottom: 2px;
+  }
+
+  .sidenav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    text-decoration: none;
+    color: var(--cinza-medio);
+    font-size: 13.5px;
+    font-weight: 500;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    line-height: 1.3;
+    position: relative;
+  }
+
+  .sidenav a:hover {
+    background: var(--branco-quente);
+    color: var(--verde-profundo);
+  }
+
+  .sidenav a.active {
+    background: var(--verde-profundo);
+    color: var(--creme);
+  }
+
+  .sidenav-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--laranja);
+    font-weight: 500;
+    flex-shrink: 0;
+    width: 22px;
+  }
+
+  .sidenav a.active .sidenav-num { color: var(--laranja-claro); }
+
+  .sidenav-status {
+    position: absolute;
+    right: 8px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--cinza-linha);
+    transition: all 0.3s ease;
+  }
+
+  .sidenav-status.complete { background: var(--laranja); }
+
+  /* ============ ARTICLE / SECTIONS ============ */
+  .content { min-width: 0; }
+
+  .section {
+    margin-bottom: 96px;
+    scroll-margin-top: 90px;
+  }
+
+  .section-header {
+    margin-bottom: 48px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--cinza-linha);
+    position: relative;
+  }
+
+  .section-num {
+    font-family: var(--display);
+    font-size: 96px;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--creme-papel);
+    letter-spacing: -0.04em;
+    position: absolute;
+    top: -20px;
+    right: 0;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .section-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--laranja);
+    margin-bottom: 14px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-title {
+    font-family: var(--display);
+    font-size: clamp(36px, 4.5vw, 52px);
+    font-weight: 400;
+    color: var(--verde-profundo);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 1;
+    max-width: 90%;
+  }
+
+  .section-intro {
+    font-size: 16px;
+    color: var(--cinza-medio);
+    max-width: 640px;
+    line-height: 1.65;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ============ QUESTION CARDS ============ */
+  .question {
+    background: var(--branco-quente);
+    border: 1px solid var(--cinza-linha);
+    border-radius: 8px;
+    padding: 32px 36px;
+    margin-bottom: 18px;
+    transition: all 0.25s ease;
+    position: relative;
+  }
+
+  .question:hover {
+    border-color: var(--verde-marca);
+    box-shadow: 0 4px 16px rgba(47, 62, 37, 0.06);
+  }
+
+  .question.answered {
+    border-left: 3px solid var(--laranja);
+    padding-left: 33px;
+  }
+
+  .question-head {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    margin-bottom: 14px;
+  }
+
+  .question-num {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--laranja);
+    font-weight: 500;
+    flex-shrink: 0;
+    letter-spacing: 0.02em;
+  }
+
+  .question-label {
+    font-family: var(--display);
+    font-size: 19px;
+    font-weight: 500;
+    color: var(--preto-suave);
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    flex: 1;
+  }
+
+  .question-why {
+    margin-left: 36px;
+    margin-bottom: 18px;
+    font-size: 13.5px;
+    color: var(--cinza-medio);
+    line-height: 1.55;
+    font-style: italic;
+    padding-left: 14px;
+    border-left: 2px solid var(--cinza-linha);
+  }
+
+  .question-why-label {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--laranja);
+    font-style: normal;
+    margin-right: 6px;
+    font-weight: 500;
+  }
+
+  textarea.answer-input {
+    width: 100%;
+    background: var(--creme);
+    border: 1px solid var(--cinza-linha);
+    border-radius: 6px;
+    padding: 14px 16px;
+    font-family: var(--body);
+    font-size: 14.5px;
+    color: var(--preto-suave);
+    line-height: 1.6;
+    resize: vertical;
+    transition: all 0.2s ease;
+    min-height: 56px;
+  }
+
+  textarea.answer-input:focus {
+    outline: none;
+    border-color: var(--verde-marca);
+    background: var(--branco-quente);
+    box-shadow: 0 0 0 3px rgba(74, 93, 58, 0.08);
+  }
+
+  textarea.answer-input::placeholder {
+    color: var(--cinza-medio);
+    opacity: 0.6;
+    font-style: italic;
+  }
+
+  /* ============ COURSE BLOCK SPECIAL ============ */
+  .course-controls {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .btn-add-course {
+    background: var(--verde-marca);
+    color: var(--branco-quente);
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-family: var(--body);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn-add-course:hover {
+    background: var(--verde-profundo);
+    transform: translateY(-1px);
+  }
+
+  .course-block {
+    border: 1px solid var(--cinza-linha);
+    border-radius: 8px;
+    padding: 28px;
+    margin-bottom: 28px;
+    background: var(--creme-papel);
+    position: relative;
+  }
+
+  .course-block-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--cinza-linha);
+  }
+
+  .course-block-title {
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--verde-profundo);
+  }
+
+  .btn-remove-course {
+    background: transparent;
+    border: 1px solid var(--cinza-linha);
+    color: var(--vermelho-discreto);
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: var(--body);
+    font-weight: 500;
+    transition: all 0.2s ease;
+  }
+
+  .btn-remove-course:hover {
+    border-color: var(--vermelho-discreto);
+    background: rgba(184, 84, 80, 0.05);
+  }
+
+  .course-block .question {
+    background: var(--branco-quente);
+  }
+
+  /* ============ FOOTER ============ */
+  .site-footer {
+    background: var(--verde-profundo);
+    color: var(--creme);
+    padding: 80px 32px 40px;
+    margin-top: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 64px;
+    margin-bottom: 48px;
+  }
+
+  .footer-brand .brand-mark {
+    background: var(--laranja);
+  }
+
+  .footer-brand .brand-mark::after {
+    background: var(--creme);
+  }
+
+  .footer-brand .brand-name {
+    color: var(--creme);
+  }
+
+  .footer-brand-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--laranja-claro);
+    margin-top: 4px;
+  }
+
+  .footer-cta-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--laranja-claro);
+    margin-bottom: 16px;
+  }
+
+  .footer-cta-text {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--creme);
+    opacity: 0.9;
+    margin-bottom: 24px;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(246, 242, 232, 0.15);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--creme);
+    opacity: 0.6;
+    letter-spacing: 0.04em;
+  }
+
+  /* ============ FLOATING TOAST ============ */
+  .toast {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    background: var(--verde-profundo);
+    color: var(--creme);
+    padding: 14px 22px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    pointer-events: none;
+  }
+
+  .toast.show {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .toast-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--laranja);
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 968px) {
+    .layout {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .sidenav {
+      position: static;
+      max-height: none;
+      background: var(--branco-quente);
+      border: 1px solid var(--cinza-linha);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 32px;
+    }
+    .sidenav-title { padding-bottom: 16px; }
+    .topbar-inner { padding: 12px 20px; flex-wrap: wrap; }
+    .progress-wrap { order: 3; flex-basis: 100%; max-width: none; }
+    .hero { padding: 130px 20px 60px; }
+    .layout { padding: 0 20px 80px; }
+    .intro-block { padding: 0 20px; }
+    .intro-card { padding: 32px 28px; }
+    .question { padding: 24px 20px; }
+    .question-head { gap: 12px; }
+    .question-why { margin-left: 0; }
+    .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+    .footer-bottom { flex-direction: column; gap: 8px; }
+    .section-num { font-size: 64px; top: -10px; }
+  }
+
+  @media (max-width: 540px) {
+    .topbar-actions .btn { padding: 8px 12px; font-size: 12px; }
+    .brand-tag { display: none; }
+    .meta-cell { padding: 18px 20px; }
+    .meta-cell-value { font-size: 22px; }
+  }
+
+  /* ============ PRINT ============ */
+  @media print {
+    .topbar, .sidenav, .toast, .site-footer { display: none; }
+    .layout { grid-template-columns: 1fr; padding: 0; }
+    .question { break-inside: avoid; border: 1px solid #ccc; }
+    .section { break-before: page; }
+    body { background: white; }
+  }
+
+  /* Animation on load */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero, .intro-block, .layout {
+    animation: fadeUp 0.6s ease-out;
+  }
+
+  .hero { animation-delay: 0.05s; animation-fill-mode: both; }
+  .intro-block { animation-delay: 0.15s; animation-fill-mode: both; }
+  .layout { animation-delay: 0.25s; animation-fill-mode: both; }
+</style>
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="#top" class="brand">
+      <div class="brand-mark"></div>
+      <div>
+        <div class="brand-name">Selectus</div>
+        <div class="brand-tag">Briefing de Projeto</div>
+      </div>
+    </a>
+
+    <div class="progress-wrap">
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="progress-label"><strong id="progress-num">0%</strong> preenchido</div>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="btn btn-primary" onclick="exportarRespostas()">Exportar</button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="eyebrow">Briefing de Projeto · Confidencial</div>
+  <h1>Landing Page<br><em>Institucional</em></h1>
+  <p class="hero-sub">
+    Documento estratégico para o desenvolvimento da nova página da
+    <strong>Somatech Escola Profissionalizante</strong>. Cada resposta aqui contida vai definir o posicionamento, a copy e a estrutura visual do projeto final.
+  </p>
+
+  <div class="hero-meta">
+    <div class="meta-cell">
+      <div class="meta-cell-label">Seções</div>
+      <div class="meta-cell-value">11</div>
+    </div>
+    <div class="meta-cell">
+      <div class="meta-cell-label">Tempo médio</div>
+      <div class="meta-cell-value">45<small>min</small></div>
+    </div>
+    <div class="meta-cell">
+      <div class="meta-cell-label">Salvamento</div>
+      <div class="meta-cell-value">Auto<small>·local</small></div>
+    </div>
+    <div class="meta-cell">
+      <div class="meta-cell-label">Entrega</div>
+      <div class="meta-cell-value">Direta<small>·1 clique</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INTRO ============ -->
+<div class="intro-block">
+  <div class="intro-card">
+    <h2 class="intro-title">Antes de começar, leia com atenção</h2>
+    <p>Este briefing é a base de todo o trabalho que vamos desenvolver. As respostas aqui contidas vão definir o posicionamento da página, o tom de comunicação, a estrutura de seções e os argumentos de venda que serão usados na nova Landing Page institucional da Somatech.</p>
+    <p>Quanto mais detalhadas e honestas forem as respostas, mais precisa, persuasiva e estratégica será a página final. Frases como <em>"qualquer coisa"</em> ou <em>"o que vocês acharem melhor"</em> são as piores possíveis para um projeto deste tipo, porque transferem a decisão estratégica para quem não conhece o negócio por dentro como vocês.</p>
+
+    <div class="intro-rules">
+      <div class="intro-rules-title">Como preencher</div>
+
+      <div class="rule-item">
+        <div class="rule-bullet">01</div>
+        <div>Pode preencher direto nesta página. Tudo é salvo automaticamente no seu navegador. Você pode fechar e voltar depois sem perder nada.</div>
+      </div>
+
+      <div class="rule-item">
+        <div class="rule-bullet">02</div>
+        <div>Se uma pergunta não se aplica ou a resposta é "não temos", responda assim mesmo. Saber o que falta é tão importante quanto saber o que já existe.</div>
+      </div>
+
+      <div class="rule-item">
+        <div class="rule-bullet">03</div>
+        <div>Não tente "vender" nas respostas. A Selectus é seu parceiro estratégico. Quanto mais honesto for o diagnóstico, melhor o resultado da página.</div>
+      </div>
+
+      <div class="rule-item">
+        <div class="rule-bullet">04</div>
+        <div>Ao final, clique em <strong>"Exportar"</strong> no topo da página para baixar uma cópia em arquivo e enviar para a equipe Selectus.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MAIN LAYOUT ============ -->
+<div class="layout">
+
+  <!-- SIDE NAV -->
+  <nav class="sidenav" id="sidenav">
+    <div class="sidenav-title">Navegação</div>
+    <ul id="nav-list"></ul>
+  </nav>
+
+  <!-- CONTENT -->
+  <main class="content" id="content"></main>
+
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="brand-mark"></div>
+          <div>
+            <div class="brand-name">Selectus</div>
+            <div class="footer-brand-tag">Crescimento Operacional</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-cta-title">Próximos passos</div>
+        <p class="footer-cta-text">
+          Após o preenchimento e envio do documento .md (pode ser via grupo do whatsapp), será dado início à fase de design system e arquitetura da página.
+        </p>
+        <button class="btn btn-primary btn-icon" onclick="exportarRespostas()" style="background:var(--laranja);color:var(--creme);">
+          Exportar
+        </button>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>© 2026 Selectus · Briefing de Projeto Somatech</div>
+      <div>Documento confidencial · Uso interno</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ TOAST ============ -->
+<div class="toast" id="toast">
+  <span class="toast-dot"></span>
+  <span id="toast-text">Salvo automaticamente</span>
+</div>
+
+<!-- ============ DATA + LOGIC ============ -->
+<script>
+const STORAGE_KEY = 'briefing_somatech_v1';
+
+const SECTIONS = [
+  {
+    id: 'sobre',
+    title: 'Sobre a Somatech',
+    intro: 'Esta seção é a base do posicionamento institucional da página. Aqui vamos extrair quem é a empresa, sua história e o que a torna única.',
+    questions: [
+      { id: '1.1', label: 'Conte a história da Somatech. Como ela nasceu, quem fundou, qual foi a motivação inicial?', why: 'A história da empresa cria conexão emocional na seção institucional e ajuda a definir o tom da copy.', rows: 5 },
+      { id: '1.2', label: 'Há quanto tempo a Somatech atua no mercado?', rows: 1 },
+      { id: '1.3', label: 'Qual é a missão da Somatech? Em uma frase curta, qual é o propósito por trás da empresa?', why: 'Missão geralmente vira o subtítulo do herói ou aparece na seção de manifesto.', rows: 2 },
+      { id: '1.4', label: 'Quais são os valores centrais da Somatech? Liste de 3 a 5 valores que regem a forma como vocês trabalham.', rows: 3 },
+      { id: '1.5', label: 'Quantos alunos a Somatech já formou no total (somando todos os cursos)?', why: 'Números concretos são uma das maiores armas de credibilidade na página.', rows: 1 },
+      { id: '1.6', label: 'Quantas turmas já foram realizadas até hoje?', rows: 1 },
+      { id: '1.7', label: 'Em quantas cidades diferentes a Somatech já levou seus cursos?', rows: 1 },
+      { id: '1.8', label: 'Existem números de impacto que mostrem o resultado dos alunos? (percentual atuando, faturamento médio dos formados, número de drones em operação por ex-alunos, etc.)', rows: 4 },
+      { id: '1.9', label: 'Quais são as conquistas ou marcos importantes da Somatech até hoje? (parcerias, certificações, reconhecimentos, mídia)', rows: 4 },
+    ]
+  },
+  {
+    id: 'cursos',
+    title: 'Os cursos oferecidos',
+    intro: 'Identificamos no Instagram pelo menos 4 cursos: Piloto de Drone Agrícola, CAAR, Manutenção de Drone Agrícola e Operador de Máquinas Pesadas e Agrícolas. Adicione um bloco para cada curso ativo.',
+    isCourseSection: true,
+    courseQuestions: [
+      { id: '2.1', label: 'Nome oficial do curso (como aparece no certificado)', rows: 1 },
+      { id: '2.2', label: 'Carga horária total e formato (presencial, híbrido, online, duração total e dias de aula)', rows: 2 },
+      { id: '2.3', label: 'O que o aluno aprende neste curso? Liste de 5 a 10 competências, técnicas ou conhecimentos que ele vai sair sabendo.', why: 'Estes itens viram a seção "O que você vai aprender", uma das mais importantes para a conversão.', rows: 8 },
+      { id: '2.4', label: 'Para quem é este curso? Descreva o perfil ideal de aluno.', rows: 3 },
+      { id: '2.5', label: 'Pré-requisitos (escolaridade mínima, idade, experiência prévia, equipamento próprio)', rows: 3 },
+      { id: '2.6', label: 'O que está incluso no investimento? (material, certificado, alimentação, transporte, equipamentos para prática, suporte pós-curso)', rows: 4 },
+      { id: '2.7', label: 'Investimento total e formas de pagamento. Existem condições especiais para grupos, antecipação ou parcelamento?', why: 'Mesmo que o preço NÃO vá aparecer na landing page, precisamos saber para construir o atendimento e a sequência de qualificação.', rows: 3 },
+      { id: '2.8', label: 'O que torna este curso específico diferente do que existe no mercado? (método, instrutor, equipamento, abordagem)', rows: 4 },
+      { id: '2.9', label: 'Próximas turmas confirmadas, datas e cidades dos próximos 3 a 6 meses (se já houver)', rows: 4 },
+      { id: '2.10', label: 'Existe certificação reconhecida? Qual entidade certifica? O certificado tem validade nacional?', rows: 3 },
+    ]
+  },
+  {
+    id: 'cliente',
+    title: 'O cliente ideal',
+    intro: 'Esta é a seção mais importante do briefing inteiro. Sem entender quem é o aluno típico, qualquer copy será genérica.',
+    questions: [
+      { id: '3.1', label: 'Descreva em uma frase real quem é o aluno mais comum hoje. Idade, profissão atual, situação de vida.', why: 'Exemplo bom: "Homem de 25 a 38, geralmente operador de máquinas agrícolas, casado, ganhando entre R$ 2.500 e R$ 5.000." Exemplo ruim: "Pessoas que querem aprender a pilotar drone."', rows: 4 },
+      { id: '3.2', label: 'De onde vêm a maioria dos alunos? (regiões, tipo de cidade, perfil rural ou urbano)', rows: 3 },
+      { id: '3.3', label: 'Qual é a profissão mais comum entre os alunos ANTES de fazerem o curso?', rows: 2 },
+      { id: '3.4', label: 'Por que ele decide procurar um curso de piloto de drone agrícola? Qual é o gatilho que faz ele começar a pesquisar?', why: 'Ex: "Está cansado do trabalho braçal", "Viu vizinho ganhando bem com drone", "Foi demitido e precisa de uma nova carreira", "Quer entrar no agro e crescer".', rows: 4 },
+      { id: '3.5', label: 'Qual é a maior dor ou frustração desse aluno antes de chegar na Somatech?', rows: 4 },
+      { id: '3.6', label: 'O que esse aluno espera ganhar de verdade ao fazer o curso? (não a resposta óbvia, o que ele realmente quer da vida)', why: 'Ex: "Triplicar a renda", "Sair do trabalho braçal", "Ter uma profissão que dê orgulho", "Trabalhar com tecnologia", "Ter autonomia".', rows: 4 },
+      { id: '3.7', label: 'Quais são os MEDOS que esse aluno tem ANTES de tomar a decisão? O que faz ele hesitar?', why: 'Ex: "E se eu não conseguir aprender?", "E se for dinheiro jogado fora?", "E se essa profissão não pegar de verdade?".', rows: 4 },
+      { id: '3.8', label: 'Já apareceu algum aluno que vocês PREFERIRAM não atender? Que perfil é esse?', why: 'Saber para quem o curso NÃO é também ajuda a calibrar a copy e atrair o público certo.', rows: 3 },
+    ]
+  },
+  {
+    id: 'concorrencia',
+    title: 'Concorrência e posicionamento',
+    intro: 'A página precisa diferenciar a Somatech do que já existe no mercado. Para isso, precisamos entender bem o terreno.',
+    questions: [
+      { id: '4.1', label: 'Quais são os 3 principais concorrentes diretos da Somatech hoje? (escolas, instituições, cursos online ou presenciais)', rows: 5 },
+      { id: '4.2', label: 'O que esses concorrentes oferecem? Qual é a promessa principal deles?', rows: 4 },
+      { id: '4.3', label: 'Por que um aluno escolheria a Somatech em vez de um desses concorrentes? Qual é a razão real, prática, que faz ele escolher vocês?', why: 'Esta é a pergunta mais difícil e mais importante. Se a resposta for "porque somos melhores", precisamos ir mais fundo. Por que? O que vocês fazem que eles não fazem?', rows: 5 },
+      { id: '4.4', label: 'Qual é a maior crítica que alunos fazem aos concorrentes? O que eles ouviram falar de ruim sobre outras escolas?', rows: 4 },
+      { id: '4.5', label: 'Como vocês descreveriam a Somatech em UMA frase, comparando com a concorrência?', why: 'Ex: "A Somatech é a única escola que entrega X, enquanto a concorrência só entrega Y."', rows: 3 },
+    ]
+  },
+  {
+    id: 'diferenciais',
+    title: 'Diferenciais reais (mecanismo único)',
+    intro: 'Aqui vamos encontrar o que torna a Somatech ÚNICA. Não o que ela tem em comum com os concorrentes, mas o que SÓ ELA tem.',
+    questions: [
+      { id: '5.1', label: 'Qual é o método de ensino da Somatech? Existe um nome ou estrutura específica para ele? (ex: "Método Somatech de Formação Prática em 3 Fases")', why: 'Se ainda não existe um nome formal, descreva a estrutura. Depois construímos o nome juntos. Ter um mecanismo único nomeado multiplica a percepção de valor.', rows: 5 },
+      { id: '5.2', label: 'Qual a estrutura de um dia típico de curso? Como é a divisão entre teoria e prática, hora a hora?', rows: 6 },
+      { id: '5.3', label: 'Quais equipamentos e drones os alunos usam na prática? Marca, modelo, características relevantes.', why: 'Equipamento profissional é prova de credibilidade. Se vocês usam DJI Agras T40, T50 etc., isso precisa aparecer na página.', rows: 5 },
+      { id: '5.4', label: 'A Somatech tem alguma parceria estratégica relevante? (com fabricantes de drones, distribuidores, fazendas, cooperativas, instituições de ensino)', rows: 4 },
+      { id: '5.5', label: 'Existe algum suporte ou acompanhamento DEPOIS que o aluno termina o curso? (grupo de WhatsApp, mentoria, indicação para vagas, comunidade)', why: 'Suporte pós-curso é um dos diferenciais mais valorizados pelos alunos, mas só funciona se for verdadeiro.', rows: 4 },
+      { id: '5.6', label: 'Alguma coisa que a Somatech faz e que você sabe que NENHUM concorrente faz? (mesmo coisas pequenas: atendimento personalizado, instrutor exclusivo, certificação extra)', rows: 4 },
+    ]
+  },
+  {
+    id: 'equipe',
+    title: 'Equipe e instrutores',
+    intro: 'Pessoas vendem para pessoas. A página precisa mostrar quem são os profissionais por trás da formação.',
+    questions: [
+      { id: '6.1', label: 'Quem são os instrutores principais? Liste cada um com nome completo, cargo ou função e tempo de mercado.', rows: 6 },
+      { id: '6.2', label: 'Para cada instrutor, conte: qual é a história profissional dele? Como chegou na Somatech? Qual experiência prática ele tem com drone agrícola? (vivência no campo é diferente de só formação)', rows: 8 },
+      { id: '6.3', label: 'Quais credenciais, certificações ou formações específicas os instrutores possuem? (ANAC, fabricantes, agronomia, engenharia)', rows: 5 },
+      { id: '6.4', label: 'Quem é o(a) fundador(a) da Somatech? Existe uma figura pública ou personalidade central na empresa?', why: 'Marcas com rosto humano vendem mais que marcas anônimas. Se houver um fundador presente, ele pode ser usado como autoridade central na página.', rows: 4 },
+      { id: '6.5', label: 'Existe alguma história ou caso pessoal do fundador ou instrutor principal que conecta com a missão da Somatech? (ex: ele começou no campo e migrou para tecnologia)', rows: 5 },
+    ]
+  },
+  {
+    id: 'provas',
+    title: 'Provas, depoimentos e cases',
+    intro: 'Depoimentos e cases são o coração da página. Sem prova social, nenhuma copy converte. Quanto mais material aqui, melhor.',
+    questions: [
+      { id: '7.1', label: 'Vocês têm depoimentos em VÍDEO de alunos formados? Quantos? Em que formato (curtos para Reels, longos para canal)?', rows: 4 },
+      { id: '7.2', label: 'Vocês têm depoimentos em TEXTO ou prints de mensagens (WhatsApp, Instagram, e-mail)?', why: 'Print de WhatsApp converte muito bem em página de vendas. Se vocês tiverem, junte tudo.', rows: 4 },
+      { id: '7.3', label: 'Liste 3 a 5 alunos formados que viraram profissionais ATIVOS no mercado. Para cada um: nome, cidade, o que fazia ANTES, o que faz HOJE.', why: 'Estes são os "cases de transformação", a forma mais poderosa de prova social. Se vocês tiverem números (faturamento), melhor ainda.', rows: 10 },
+      { id: '7.4', label: 'A Somatech aparece em alguma mídia? (jornal, revista do setor, podcast, canais do YouTube relevantes, citações de produtores rurais)', rows: 4 },
+      { id: '7.5', label: 'A Somatech tem perfil no Google Meu Negócio com avaliações? Qual a nota média e quantas avaliações?', rows: 3 },
+      { id: '7.6', label: 'Qual a objeção mais comum que aparece de quem hesita em fazer o curso? ("Está caro", "Não tenho tempo", "Será que vou conseguir?", "Será que essa carreira é boa?")', why: 'Saber a objeção real é o que permite construir um FAQ que QUEBRA a hesitação.', rows: 5 },
+    ]
+  },
+  {
+    id: 'garantias',
+    title: 'Garantias, suporte e políticas',
+    intro: 'Reduzir o risco percebido é uma das alavancas mais fortes de conversão.',
+    questions: [
+      { id: '8.1', label: 'A Somatech oferece alguma garantia? (devolução do investimento, possibilidade de refazer o curso, garantia de aprendizado)', rows: 4 },
+      { id: '8.2', label: 'Como funciona a política de cancelamento por parte do aluno (caso ele desista antes da turma começar)?', rows: 3 },
+      { id: '8.3', label: 'Existe um sistema de tutoria ou dúvidas após o curso? Por quanto tempo?', rows: 3 },
+      { id: '8.4', label: 'Existe alguma comunidade de ex-alunos? (grupo de WhatsApp, Telegram, Facebook)', rows: 3 },
+      { id: '8.5', label: 'Existe possibilidade de o aluno refazer o curso ou parte dele caso não se sinta seguro? Em que condições?', rows: 3 },
+    ]
+  },
+  {
+    id: 'visual',
+    title: 'Material visual e identidade da marca',
+    intro: 'Toda a parte visual da página depende de termos acesso ao material existente em qualidade adequada.',
+    questions: [
+      { id: '9.1', label: 'A Somatech tem manual de marca ou brandbook formal? (com paleta de cores, tipografia, regras de uso do logo)', rows: 2 },
+      { id: '9.2', label: 'Quais são as cores OFICIAIS da marca, em código? (Hexadecimal, ex: #4A5D3A)', why: 'Pelo Instagram identificamos um verde oliva e um laranja vibrante. Precisamos confirmar os códigos exatos.', rows: 3 },
+      { id: '9.3', label: 'Quais são as fontes ou tipografias oficiais da marca? (se não houver definição formal, qual fonte aparece nos materiais atuais?)', rows: 3 },
+      { id: '9.4', label: 'Logo da Somatech disponível em qual formato? (PNG, SVG, AI, EPS, preferencialmente em fundo transparente e em vetor)', rows: 2 },
+      { id: '9.5', label: 'A Somatech tem banco de fotos profissionais? Em que situações foram tiradas? (turmas em ação, drones em operação, equipe, instalações, certificações)', why: 'Se o banco for limitado, vamos sinalizar uma sessão de fotos como pré-requisito antes do desenvolvimento da página.', rows: 5 },
+      { id: '9.6', label: 'Existem vídeos institucionais ou de bastidores que possam ser usados na página? (vídeo de turma, depoimento, drone em operação)', rows: 4 },
+      { id: '9.7', label: 'O tom de comunicação da marca é mais formal ou técnico, ou mais próximo e informal? Como vocês querem que o público se sinta lendo a página?', rows: 4 },
+    ]
+  },
+  {
+    id: 'contato',
+    title: 'Contato e Call-to-Action',
+    intro: 'Como o objetivo da página é gerar contato via WhatsApp, todos os pontos de contato precisam estar definidos com precisão.',
+    questions: [
+      { id: '10.1', label: 'Qual é o número de WhatsApp que vai receber TODAS as conversas geradas pela página? (com DDD)', why: 'Recomendação: usar um número exclusivo para essa página, para conseguirmos medir resultados separados de outros canais.', rows: 1 },
+      { id: '10.2', label: 'Qual é o horário de atendimento desse WhatsApp?', rows: 2 },
+      { id: '10.3', label: 'Existe uma mensagem-padrão que o lead deve enviar ao clicar no botão? (ex: "Olá, quero saber sobre o curso de Piloto de Drone Agrícola")', rows: 3 },
+      { id: '10.4', label: 'Quem responde esse WhatsApp do outro lado? Existe um script de qualificação para entender se o lead é compatível?', rows: 4 },
+      { id: '10.5', label: 'Outras formas de contato que devem aparecer na página: telefone fixo, e-mail, endereço físico (se houver sede)?', rows: 4 },
+      { id: '10.6', label: 'CNPJ e razão social completos (para o rodapé legal da página)', rows: 2 },
+      { id: '10.7', label: 'Redes sociais oficiais que devem ser linkadas na página (Instagram, Facebook, YouTube, TikTok, LinkedIn)', rows: 4 },
+    ]
+  },
+  {
+    id: 'visao',
+    title: 'Visão e referências',
+    intro: 'Esta seção é livre, mas crítica para alinhar expectativas estéticas e de posicionamento.',
+    questions: [
+      { id: '11.1', label: 'Sites ou landing pages que vocês admiram (de qualquer setor, não precisa ser de drones ou educação). O que especificamente gostam neles?', rows: 5 },
+      { id: '11.2', label: 'Sites de concorrentes que vocês NÃO querem se parecer. O que especificamente NÃO gostam?', rows: 4 },
+      { id: '11.3', label: 'Em uma palavra ou frase curta, qual sentimento alguém deveria ter ao entrar na página? (Confiança? Adrenalina? Tranquilidade? Profissionalismo? Inovação?)', rows: 3 },
+      { id: '11.4', label: 'Onde a Somatech quer estar daqui a 2 anos? Existe alguma visão de longo prazo que a página deva ajudar a sustentar?', rows: 5 },
+      { id: '11.5', label: 'Existe alguma informação importante sobre a Somatech que NÃO foi perguntada neste briefing e que vocês acham que precisamos saber?', rows: 6 },
+    ]
+  },
+];
+
+// ============ STATE ============
+let answers = {};
+let courses = [{ id: 'curso_1', title: 'Curso 1' }];
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      answers = parsed.answers || {};
+      courses = parsed.courses && parsed.courses.length > 0 ? parsed.courses : [{ id: 'curso_1', title: 'Curso 1' }];
+    }
+  } catch (e) {
+    console.warn('Erro ao carregar estado:', e);
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ answers, courses, savedAt: new Date().toISOString() }));
+    showToast('Salvo automaticamente');
+  } catch (e) {
+    console.warn('Erro ao salvar:', e);
+  }
+}
+
+let toastTimer;
+function showToast(text) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toast-text').textContent = text;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+}
+
+// ============ RENDER ============
+function renderQuestion(q, prefix = '') {
+  const fullId = prefix ? `${prefix}_${q.id}` : q.id;
+  const value = answers[fullId] || '';
+  const answeredClass = value.trim().length > 0 ? 'answered' : '';
+
+  const whyHTML = q.why ? `
+    <div class="question-why">
+      <span class="question-why-label">Por quê</span>${q.why}
+    </div>` : '';
+
+  const minHeight = (q.rows || 2) * 24;
+
+  return `
+    <div class="question ${answeredClass}" data-qid="${fullId}">
+      <div class="question-head">
+        <div class="question-num">${q.id}</div>
+        <div class="question-label">${q.label}</div>
+      </div>
+      ${whyHTML}
+      <textarea
+        class="answer-input"
+        data-qid="${fullId}"
+        rows="${q.rows || 2}"
+        style="min-height:${minHeight}px"
+        placeholder="Sua resposta..."
+        oninput="handleAnswer(this)">${escapeHTML(value)}</textarea>
+    </div>
+  `;
+}
+
+function renderCourseSection(section) {
+  const blocksHTML = courses.map((course, idx) => {
+    const removeBtn = courses.length > 1
+      ? `<button class="btn-remove-course" onclick="removeCourse('${course.id}')">Remover</button>`
+      : '';
+
+    return `
+      <div class="course-block" data-course="${course.id}">
+        <div class="course-block-head">
+          <div class="course-block-title">Curso ${idx + 1}</div>
+          ${removeBtn}
+        </div>
+        ${section.courseQuestions.map(q => renderQuestion(q, course.id)).join('')}
+      </div>
+    `;
+  }).join('');
+
+  return `
+    <div class="course-controls">
+      <button class="btn-add-course" onclick="addCourse()">+ Adicionar outro curso</button>
+    </div>
+    ${blocksHTML}
+  `;
+}
+
+function renderSection(section, idx) {
+  const num = String(idx + 1).padStart(2, '0');
+  const content = section.isCourseSection
+    ? renderCourseSection(section)
+    : section.questions.map(q => renderQuestion(q)).join('');
+
+  return `
+    <section class="section" id="${section.id}">
+      <header class="section-header">
+        <div class="section-num">${num}</div>
+        <div class="section-eyebrow">Seção ${num}</div>
+        <h2 class="section-title">${section.title}</h2>
+        <p class="section-intro">${section.intro}</p>
+      </header>
+      ${content}
+    </section>
+  `;
+}
+
+function renderNav() {
+  const html = SECTIONS.map((s, idx) => {
+    const num = String(idx + 1).padStart(2, '0');
+    return `
+      <li>
+        <a href="#${s.id}" data-section="${s.id}">
+          <span class="sidenav-num">${num}</span>
+          <span>${s.title}</span>
+          <span class="sidenav-status" data-status-for="${s.id}"></span>
+        </a>
+      </li>
+    `;
+  }).join('');
+  document.getElementById('nav-list').innerHTML = html;
+}
+
+function renderAll() {
+  document.getElementById('content').innerHTML = SECTIONS.map((s, i) => renderSection(s, i)).join('');
+  updateProgress();
+  updateSectionStatuses();
+}
+
+function escapeHTML(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
+// ============ INTERACTION ============
+let saveTimer;
+function handleAnswer(textarea) {
+  const qid = textarea.dataset.qid;
+  answers[qid] = textarea.value;
+
+  const card = textarea.closest('.question');
+  if (textarea.value.trim().length > 0) {
+    card.classList.add('answered');
+  } else {
+    card.classList.remove('answered');
+  }
+
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    saveState();
+    updateProgress();
+    updateSectionStatuses();
+  }, 600);
+}
+
+function addCourse() {
+  const newId = 'curso_' + (Date.now());
+  courses.push({ id: newId, title: 'Curso ' + (courses.length + 1) });
+  saveState();
+  renderAll();
+  setTimeout(() => {
+    document.getElementById('cursos').scrollIntoView({ behavior: 'smooth' });
+  }, 100);
+}
+
+function removeCourse(courseId) {
+  if (!confirm('Remover este curso e todas as respostas relacionadas?')) return;
+  courses = courses.filter(c => c.id !== courseId);
+  Object.keys(answers).forEach(k => {
+    if (k.startsWith(courseId + '_')) delete answers[k];
+  });
+  saveState();
+  renderAll();
+}
+
+// ============ PROGRESS ============
+function getAllQuestionIds() {
+  const ids = [];
+  SECTIONS.forEach(s => {
+    if (s.isCourseSection) {
+      courses.forEach(c => s.courseQuestions.forEach(q => ids.push(c.id + '_' + q.id)));
+    } else {
+      s.questions.forEach(q => ids.push(q.id));
+    }
+  });
+  return ids;
+}
+
+function updateProgress() {
+  const ids = getAllQuestionIds();
+  const filled = ids.filter(id => (answers[id] || '').trim().length > 0).length;
+  const pct = ids.length === 0 ? 0 : Math.round((filled / ids.length) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-num').textContent = pct + '%';
+}
+
+function updateSectionStatuses() {
+  SECTIONS.forEach(s => {
+    let total = 0, filled = 0;
+    if (s.isCourseSection) {
+      courses.forEach(c => {
+        s.courseQuestions.forEach(q => {
+          total++;
+          if ((answers[c.id + '_' + q.id] || '').trim().length > 0) filled++;
+        });
+      });
+    } else {
+      s.questions.forEach(q => {
+        total++;
+        if ((answers[q.id] || '').trim().length > 0) filled++;
+      });
+    }
+    const dot = document.querySelector(`[data-status-for="${s.id}"]`);
+    if (dot) {
+      dot.classList.toggle('complete', total > 0 && filled === total);
+    }
+  });
+}
+
+// ============ NAV ACTIVE ON SCROLL ============
+function setupScrollSpy() {
+  const sections = document.querySelectorAll('.section');
+  const links = document.querySelectorAll('.sidenav a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        links.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`.sidenav a[data-section="${id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+}
+
+// ============ EXPORT ============
+function buildMarkdown() {
+  const date = new Date().toLocaleString('pt-BR');
+
+  // Calcular estatísticas globais
+  const totalIds = getAllQuestionIds();
+  const filledIds = totalIds.filter(id => (answers[id] || '').trim().length > 0);
+  const pct = totalIds.length === 0 ? 0 : Math.round((filledIds.length / totalIds.length) * 100);
+
+  // Calcular status por seção
+  const sectionStats = SECTIONS.map((s, idx) => {
+    let total = 0, filled = 0;
+    if (s.isCourseSection) {
+      courses.forEach(c => {
+        s.courseQuestions.forEach(q => {
+          total++;
+          if ((answers[c.id + '_' + q.id] || '').trim().length > 0) filled++;
+        });
+      });
+    } else {
+      s.questions.forEach(q => {
+        total++;
+        if ((answers[q.id] || '').trim().length > 0) filled++;
+      });
+    }
+    return { idx, title: s.title, total, filled, complete: total > 0 && filled === total };
+  });
+
+  const incompletas = sectionStats.filter(s => !s.complete);
+
+  // Cabeçalho
+  let md = `# Briefing de Projeto · Landing Page Somatech\n\n`;
+  md += `> Documento elaborado para a Somatech Escola Profissionalizante  \n`;
+  md += `> Por Selectus · Crescimento Operacional  \n`;
+  md += `> Preenchido em ${date}\n\n`;
+
+  // Bloco de status
+  md += `## Status do preenchimento\n\n`;
+  md += `**${pct}% concluído** · ${filledIds.length} de ${totalIds.length} perguntas respondidas\n\n`;
+
+  if (incompletas.length > 0) {
+    md += `### Seções com lacunas\n\n`;
+    incompletas.forEach(s => {
+      const num = String(s.idx + 1).padStart(2, '0');
+      md += `- **${num}. ${s.title}** · ${s.filled} de ${s.total} respondidas\n`;
+    });
+    md += `\n`;
+  } else {
+    md += `Todas as seções foram totalmente preenchidas.\n\n`;
+  }
+
+  md += `---\n\n`;
+
+  // Conteúdo das seções
+  SECTIONS.forEach((s, idx) => {
+    const num = String(idx + 1).padStart(2, '0');
+    const stat = sectionStats[idx];
+    const statusTag = stat.complete ? '✓ Completa' : `${stat.filled}/${stat.total} respondidas`;
+
+    md += `## ${num}. ${s.title}\n\n`;
+    md += `*${s.intro}*\n\n`;
+    md += `\`Status: ${statusTag}\`\n\n`;
+
+    if (s.isCourseSection) {
+      courses.forEach((c, ci) => {
+        md += `### Curso ${ci + 1}\n\n`;
+        s.courseQuestions.forEach(q => {
+          const v = answers[c.id + '_' + q.id] || '';
+          md += `**Curso ${ci + 1} · ${q.id} · ${q.label}**\n\n`;
+          if (q.why) md += `*Por quê: ${q.why}*\n\n`;
+          md += v.trim() ? v.trim() + '\n\n' : '_Não respondido_\n\n';
+        });
+      });
+    } else {
+      s.questions.forEach(q => {
+        const v = answers[q.id] || '';
+        md += `**${q.id} · ${q.label}**\n\n`;
+        if (q.why) md += `*Por quê: ${q.why}*\n\n`;
+        md += v.trim() ? v.trim() + '\n\n' : '_Não respondido_\n\n';
+      });
+    }
+    md += `---\n\n`;
+  });
+
+  // Rodapé
+  md += `\n_Documento gerado automaticamente pela ferramenta de briefing Selectus._\n`;
+
+  return md;
+}
+
+function exportarRespostas() {
+  const md = buildMarkdown();
+  const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  const dateTag = new Date().toISOString().split('T')[0];
+  a.download = `briefing-somatech-${dateTag}.md`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('Arquivo baixado');
+}
+
+// ============ INIT ============
+loadState();
+renderNav();
+renderAll();
+setupScrollSpy();
+
+// Rebind on dynamic re-renders is handled inline. State already loaded above.
+</script>
+
+</body>
+</html>
